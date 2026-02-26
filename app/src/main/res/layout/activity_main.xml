@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F3E5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Welcome Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Welcome to SafePath"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#6A1B9A"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- SOS Button -->
+        <Button
+            android:id="@+id/sosBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="🚨 SOS EMERGENCY"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:backgroundTint="#D50000"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Find Safe Route -->
+        <Button
+            android:id="@+id/routeBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="🗺 Find Safest Route"
+            android:textSize="16sp"
+            android:backgroundTint="#6A1B9A"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Share Location -->
+        <Button
+            android:id="@+id/shareBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="📍 Share Live Location"
+            android:textSize="16sp"
+            android:backgroundTint="#4527A0"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Emergency Contacts -->
+        <Button
+            android:id="@+id/contactBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="📞 Emergency Contacts"
+            android:textSize="16sp"
+            android:backgroundTint="#311B92"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="20dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
