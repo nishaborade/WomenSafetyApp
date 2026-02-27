@@ -3,17 +3,24 @@ package com.example.safepath;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class SetupProfileActivity extends AppCompatActivity {
 
-    EditText nameInput, contact1Input, contact2Input;
-    Button saveProfileBtn;
+    private EditText nameInput;
+    private EditText emailInput;
+    private EditText guardianNameInput;
+    private EditText guardianPhoneInput;
+    private EditText emergencyMessageInput;
 
-    String phoneNumber;
+    private Button saveProfileBtn;
+    private String phoneNumber;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,43 +30,87 @@ public class SetupProfileActivity extends AppCompatActivity {
         phoneNumber = getIntent().getStringExtra("phone_number");
 
         nameInput = findViewById(R.id.nameInput);
-        contact1Input = findViewById(R.id.contact1Input);
-        contact2Input = findViewById(R.id.contact2Input);
+        emailInput = findViewById(R.id.emailInput);
+        guardianNameInput = findViewById(R.id.guardianNameInput);
+        guardianPhoneInput = findViewById(R.id.guardianPhoneInput);
+        emergencyMessageInput = findViewById(R.id.emergencyMessageInput);
         saveProfileBtn = findViewById(R.id.saveProfileBtn);
 
-        saveProfileBtn.setOnClickListener(v -> {
+        loadExistingProfile();
 
-            String name = nameInput.getText().toString().trim();
-            String contact1 = contact1Input.getText().toString().trim();
-            String contact2 = contact2Input.getText().toString().trim();
+        saveProfileBtn.setOnClickListener(v -> saveProfile());
+    }
 
-            if (name.isEmpty()) {
-                nameInput.setError("Name required");
-                return;
-            }
+    private void loadExistingProfile() {
 
-            if (contact1.length() != 10) {
-                contact1Input.setError("Enter valid 10 digit number");
-                return;
-            }
+        if (phoneNumber == null) return;
 
-            SharedPreferences prefs =
-                    getSharedPreferences(phoneNumber + "_PROFILE", MODE_PRIVATE);
+        SharedPreferences prefs =
+                getSharedPreferences(phoneNumber + "_PROFILE", MODE_PRIVATE);
 
-            SharedPreferences.Editor editor = prefs.edit();
+        nameInput.setText(prefs.getString("name", ""));
+        emailInput.setText(prefs.getString("email", ""));
+        guardianNameInput.setText(prefs.getString("guardianName", ""));
+        guardianPhoneInput.setText(prefs.getString("guardianPhone", ""));
+        emergencyMessageInput.setText(prefs.getString("emergencyMessage", ""));
+    }
 
-            editor.putString("name", name);
-            editor.putString("contact1", contact1);
-            editor.putString("contact2", contact2);
-            editor.putBoolean("profile_completed", true);
-            editor.apply();
+    private void saveProfile() {
 
-            Toast.makeText(this, "Profile Saved!", Toast.LENGTH_SHORT).show();
+        String name = nameInput.getText().toString().trim();
+        String email = emailInput.getText().toString().trim();
+        String guardianName = guardianNameInput.getText().toString().trim();
+        String guardianPhone = guardianPhoneInput.getText().toString().trim();
+        String emergencyMessage = emergencyMessageInput.getText().toString().trim();
 
-            Intent intent = new Intent(SetupProfileActivity.this, MainActivity.class);
-            intent.putExtra("phone_number", phoneNumber);
-            startActivity(intent);
-            finish();
-        });
+        // Name validation
+        if (TextUtils.isEmpty(name)) {
+            nameInput.setError("Name required");
+            nameInput.requestFocus();
+            return;
+        }
+
+        // Email validation (optional but must be valid if entered)
+        if (!TextUtils.isEmpty(email) &&
+                !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            emailInput.setError("Enter valid email");
+            emailInput.requestFocus();
+            return;
+        }
+
+        // Guardian phone validation (mandatory)
+        if (!guardianPhone.matches("\\d{10}")) {
+            guardianPhoneInput.setError("Enter valid 10 digit number");
+            guardianPhoneInput.requestFocus();
+            return;
+        }
+
+        // Default emergency message
+        if (TextUtils.isEmpty(emergencyMessage)) {
+            emergencyMessage = "🚨 EMERGENCY! I need help immediately.";
+        }
+
+        SharedPreferences prefs =
+                getSharedPreferences(phoneNumber + "_PROFILE", MODE_PRIVATE);
+
+        SharedPreferences.Editor editor = prefs.edit();
+
+        editor.putString("name", name);
+        editor.putString("email", email);
+        editor.putString("guardianName", guardianName);
+        editor.putString("guardianPhone", guardianPhone);
+        editor.putString("emergencyMessage", emergencyMessage);
+        editor.putBoolean("profile_completed", true);
+
+        editor.apply();
+
+        Toast.makeText(this,
+                "Profile Saved Successfully!",
+                Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra("phone_number", phoneNumber);
+        startActivity(intent);
+        finish();
     }
 }

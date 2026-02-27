@@ -1,49 +1,77 @@
 package com.example.safepath;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class PhoneLoginActivity extends AppCompatActivity {
 
-    EditText phoneInput;
-    Button sendOtpBtn;
+    private EditText phoneInput;
+    private Button sendOtpBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // ✅ CHECK LOGIN SESSION FIRST
+        SharedPreferences loginPrefs =
+                getSharedPreferences("LOGIN_PREFS", MODE_PRIVATE);
+
+        boolean isLoggedIn = loginPrefs.getBoolean("is_logged_in", false);
+
+        if (isLoggedIn) {
+            String savedPhone = loginPrefs.getString("phone_number", null);
+
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.putExtra("phone_number", savedPhone);
+            startActivity(intent);
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_phone_login);
 
         phoneInput = findViewById(R.id.phoneInput);
         sendOtpBtn = findViewById(R.id.sendOtpBtn);
 
-        sendOtpBtn.setOnClickListener(v -> {
+        sendOtpBtn.setOnClickListener(v -> validateAndProceed());
+    }
 
-            String phone = phoneInput.getText().toString().trim();
+    private void validateAndProceed() {
 
-            // Check empty
-            if (phone.isEmpty()) {
-                phoneInput.setError("Mobile number required");
-                phoneInput.requestFocus();
-                return;
-            }
+        String phone = phoneInput.getText().toString().trim();
 
-            // Check length
-            if (phone.length() != 10) {
-                phoneInput.setError("Enter valid 10 digit number");
-                phoneInput.requestFocus();
-                return;
-            }
+        if (TextUtils.isEmpty(phone)) {
+            phoneInput.setError("Phone number required");
+            return;
+        }
 
-            // Add country code
-            String fullPhoneNumber = "+91" + phone;
+        // Remove +91 if entered
+        if (phone.startsWith("+91")) {
+            phone = phone.substring(3);
+        }
 
-            // Pass number to OTP screen
-            Intent intent = new Intent(PhoneLoginActivity.this, OtpActivity.class);
-            intent.putExtra("phone_number", fullPhoneNumber);
-            startActivity(intent);
-        });
+        if (!phone.matches("\\d{10}")) {
+            phoneInput.setError("Enter valid 10 digit number");
+            return;
+        }
+
+        sendOtpBtn.setEnabled(false);
+
+        String fullPhoneNumber = "+91" + phone;
+
+        Toast.makeText(this, "Sending OTP...", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(this, OtpActivity.class);
+        intent.putExtra("phone_number", fullPhoneNumber);
+        startActivity(intent);
+
+        sendOtpBtn.setEnabled(true);
     }
 }

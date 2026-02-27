@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F4F6FA"
     android:padding="24dp">
 
     <LinearLayout
@@ -9,43 +10,141 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Title -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Add Emergency Contacts"
-            android:textSize="22sp"
+            android:text="Emergency Contacts"
+            android:textSize="24sp"
             android:textStyle="bold"
-            android:layout_marginBottom="20dp"/>
+            android:textColor="#212121"
+            android:layout_marginBottom="6dp"/>
 
-        <EditText
-            android:id="@+id/contact1"
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add trusted contacts for emergency alerts."
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Contact Card -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Contact 1 Number"
-            android:inputType="phone"
-            android:layout_marginBottom="15dp"/>
+            android:background="@drawable/bg_card"
+            android:padding="20dp"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:layout_marginBottom="24dp">
 
-        <EditText
-            android:id="@+id/contact2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Contact 2 Number"
-            android:inputType="phone"
-            android:layout_marginBottom="15dp"/>
+            <!-- PRIMARY CONTACT -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Primary Contact"
+                android:textStyle="bold"
+                android:textColor="#D50000"
+                android:layout_marginBottom="6dp"/>
 
-        <EditText
-            android:id="@+id/contact3"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Contact 3 Number"
-            android:inputType="phone"
-            android:layout_marginBottom="20dp"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="18dp">
 
+                <EditText
+                    android:id="@+id/contact1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Enter primary contact number"
+                    android:inputType="phone"/>
+
+                <ImageView
+                    android:id="@+id/pickContact1"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@android:drawable/ic_menu_call"
+                    android:padding="8dp"/>
+            </LinearLayout>
+
+            <!-- SECONDARY CONTACT -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Secondary Contact"
+                android:textStyle="bold"
+                android:textColor="#333333"
+                android:layout_marginBottom="6dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="18dp">
+
+                <EditText
+                    android:id="@+id/contact2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Enter secondary contact number"
+                    android:inputType="phone"/>
+
+                <ImageView
+                    android:id="@+id/pickContact2"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@android:drawable/ic_menu_call"
+                    android:padding="8dp"/>
+            </LinearLayout>
+
+            <!-- OPTIONAL CONTACT -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Optional Contact"
+                android:textStyle="bold"
+                android:textColor="#333333"
+                android:layout_marginBottom="6dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/contact3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Enter optional contact number"
+                    android:inputType="phone"/>
+
+                <ImageView
+                    android:id="@+id/pickContact3"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@android:drawable/ic_menu_call"
+                    android:padding="8dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Save Button -->
         <Button
             android:id="@+id/saveBtn"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Save Contacts"/>
+            android:layout_height="55dp"
+            android:text="Save Contacts"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#6A1B9A"/>
 
     </LinearLayout>
 </ScrollView>

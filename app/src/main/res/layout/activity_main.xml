@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3E5F5">
+    android:background="#F4F6FA">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -10,60 +10,108 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- Welcome Text -->
+        <!-- Greeting -->
+        <TextView
+            android:id="@+id/greetingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hello User 👋"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:layout_marginBottom="4dp"/>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Welcome to SafePath"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="#6A1B9A"
-            android:layout_marginBottom="20dp"/>
+            android:text="Your safety is our priority."
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:layout_marginBottom="28dp"/>
 
-        <!-- SOS Button -->
-        <Button
-            android:id="@+id/sosBtn"
+        <!-- SOS CARD -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="🚨 SOS EMERGENCY"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:backgroundTint="#D50000"
-            android:layout_marginBottom="20dp"/>
+            android:layout_height="160dp"
+            android:background="@drawable/bg_sos_card"
+            android:gravity="center"
+            android:elevation="10dp"
+            android:layout_marginBottom="28dp"
+            android:padding="20dp">
 
-        <!-- Find Safe Route -->
-        <Button
+            <Button
+                android:id="@+id/sosBtn"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="🚨 SOS EMERGENCY"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:background="@android:color/transparent"/>
+        </LinearLayout>
+
+        <!-- Find Route Card -->
+        <LinearLayout
             android:id="@+id/routeBtn"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="🗺 Find Safest Route"
-            android:textSize="16sp"
-            android:backgroundTint="#6A1B9A"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="20dp"/>
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="18dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <!-- Share Location -->
-        <Button
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🗺  Find Safest Route"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#333333"/>
+        </LinearLayout>
+
+        <!-- Share Location Card -->
+        <LinearLayout
             android:id="@+id/shareBtn"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="📍 Share Live Location"
-            android:textSize="16sp"
-            android:backgroundTint="#4527A0"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="20dp"/>
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="18dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <!-- Emergency Contacts -->
-        <Button
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📍  Share Live Location"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#333333"/>
+        </LinearLayout>
+        <!-- Contacts Card -->
+        <LinearLayout
             android:id="@+id/contactBtn"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="📞 Emergency Contacts"
-            android:textSize="16sp"
-            android:backgroundTint="#311B92"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="20dp"/>
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
+            android:padding="20dp"
+            android:clickable="true"
+            android:focusable="true">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📞  Emergency Contacts"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#333333"/>
+        </LinearLayout>
     </LinearLayout>
-
 </ScrollView>

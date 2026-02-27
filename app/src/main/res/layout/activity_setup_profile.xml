@@ -2,52 +2,87 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp"
-    android:background="#F3E5F5">
+    android:background="#F4F6FA"
+    android:padding="20dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:padding="24dp"
+        android:elevation="6dp">
 
+        <!-- Title -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Complete Your Profile"
+            android:text="Complete Your Safety Profile"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:layout_marginBottom="20dp"/>
+            android:textColor="#212121"
+            android:layout_marginBottom="24dp"/>
 
+        <!-- Full Name -->
         <EditText
             android:id="@+id/nameInput"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:hint="Full Name"
-            android:layout_marginBottom="15dp"/>
+            android:inputType="textPersonName"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"/>
 
+        <!-- Email -->
         <EditText
-            android:id="@+id/contact1Input"
+            android:id="@+id/emailInput"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Email Address"
+            android:inputType="textEmailAddress"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Guardian Name -->
+        <EditText
+            android:id="@+id/guardianNameInput"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Primary Guardian Name"
+            android:inputType="textPersonName"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Guardian Phone -->
+        <EditText
+            android:id="@+id/guardianPhoneInput"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Guardian Phone Number"
+            android:inputType="phone"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Custom Emergency Message -->
+        <EditText
+            android:id="@+id/emergencyMessageInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Emergency Contact 1"
-            android:inputType="phone"
-            android:layout_marginBottom="15dp"/>
+            android:hint="Custom Emergency Message"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:padding="12dp"
+            android:layout_marginBottom="24dp"/>
 
-        <EditText
-            android:id="@+id/contact2Input"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Emergency Contact 2 (Optional)"
-            android:inputType="phone"
-            android:layout_marginBottom="20dp"/>
-
+        <!-- Save Button -->
         <Button
             android:id="@+id/saveProfileBtn"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:text="Save Profile"
-            android:backgroundTint="#6A1B9A"
-            android:textColor="#FFFFFF"/>
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#6A1B9A"/>
 
     </LinearLayout>
 

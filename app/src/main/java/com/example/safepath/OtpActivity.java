@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class OtpActivity extends AppCompatActivity {
@@ -22,6 +23,12 @@ public class OtpActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_otp);
+
+        // ✅ Safe back arrow setup
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayHomeAsUpEnabled(true);
+        }
 
         otpInput = findViewById(R.id.otpInput);
         verifyOtpBtn = findViewById(R.id.verifyOtpBtn);
@@ -50,7 +57,6 @@ public class OtpActivity extends AppCompatActivity {
                 return;
             }
 
-            // Temporary fake verification
             Toast.makeText(this,
                     "OTP Verified Successfully!",
                     Toast.LENGTH_SHORT).show();
@@ -59,7 +65,22 @@ public class OtpActivity extends AppCompatActivity {
         });
     }
 
+    // ✅ Handle back arrow click
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
+    }
+
     private void checkProfileStatus() {
+
+        SharedPreferences loginPrefs =
+                getSharedPreferences("LOGIN_PREFS", MODE_PRIVATE);
+
+        loginPrefs.edit()
+                .putBoolean("is_logged_in", true)
+                .putString("phone_number", phoneNumber)
+                .apply();
 
         SharedPreferences prefs =
                 getSharedPreferences(phoneNumber + "_PROFILE", MODE_PRIVATE);
@@ -68,18 +89,11 @@ public class OtpActivity extends AppCompatActivity {
                 prefs.getBoolean("profile_completed", false);
 
         if (!isProfileCompleted) {
-
-            Intent intent = new Intent(OtpActivity.this,
-                    SetupProfileActivity.class);
-
+            Intent intent = new Intent(this, SetupProfileActivity.class);
             intent.putExtra("phone_number", phoneNumber);
             startActivity(intent);
-
         } else {
-
-            Intent intent = new Intent(OtpActivity.this,
-                    MainActivity.class);
-
+            Intent intent = new Intent(this, MainActivity.class);
             intent.putExtra("phone_number", phoneNumber);
             startActivity(intent);
         }
